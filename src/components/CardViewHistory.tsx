@@ -1,5 +1,5 @@
 import CardHistory from "./CardHistory";
-import { Mesure } from "@/app/historique/page" // ✅ Import du type partagé
+import { Mesure } from "@/app/dashboard/historique/page" // ✅ Import du type partagé
 
 interface CardViewHistoryProps {
   mesures: Mesure[];
