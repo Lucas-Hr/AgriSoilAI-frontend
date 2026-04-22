@@ -33,7 +33,7 @@ export default function CapteursPage() {
   const [lastMesure, setLastMesure] = useState<Mesure | null>(null)
 
   const fetchMesure = async () => {
-    const res = await fetch('http://127.0.0.1:8000/api/mesures/last'); // ✅ URL corrigée
+    const res = await fetch('https://agrisoilai-backend.onrender.com/api/mesures/last'); // ✅ URL corrigée
     if (res.ok) {
       const data = await res.json();
       console.log("mesures : ", data)
