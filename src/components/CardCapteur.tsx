@@ -1,6 +1,6 @@
 interface CardCapteurProps {
   name: string;
-  value: string | number;
+  value: number;
   unit: string;
   icon: React.ReactNode; // You can use an icon component or an image
   progressBar?: React.ReactNode; // Optional progress bar component
