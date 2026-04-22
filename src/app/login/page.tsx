@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -9,11 +8,9 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     router.push("/dashboard");
-    // TODO: replace with your real auth logic
   };
 
   return (
@@ -21,26 +18,14 @@ export default function LoginPage() {
       <div className="flex flex-col md:flex-row w-full max-w-3xl rounded-2xl overflow-hidden shadow-xl">
 
         {/* ── Left panel ── */}
-        <div
-          className="flex flex-col items-center justify-center gap-6
-                     w-full md:w-[340px]
-                     px-8 py-10 md:py-12
-                     bg-gradient-to-br from-[#3dc9b0] via-[#52d48a] to-[#a8e85a]
-                     rounded-t-2xl md:rounded-t-none md:rounded-l-2xl"
-        >
+        <div className="flex flex-col items-center justify-center gap-6 w-full md:w-[340px] px-8 py-10 md:py-12 bg-gradient-to-br from-[#3dc9b0] via-[#52d48a] to-[#a8e85a] rounded-t-2xl md:rounded-t-none md:rounded-l-2xl">
           <span className="text-white text-2xl font-bold tracking-tight">
             AgrisolAI
           </span>
         </div>
 
         {/* ── Right panel ── */}
-        <div
-          className="flex items-center justify-center
-                     w-full md:w-[400px]
-                     bg-[#f7f8fa]
-                     px-8 py-10 md:py-12
-                     rounded-b-2xl md:rounded-b-none md:rounded-r-2xl"
-        >
+        <div className="flex items-center justify-center w-full md:w-[400px] bg-[#f7f8fa] px-8 py-10 md:py-12 rounded-b-2xl md:rounded-b-none md:rounded-r-2xl">
           <div className="w-full">
             <h1 className="text-[1.7rem] font-semibold text-gray-900 text-center mb-8">
               Connectez-vous
@@ -49,10 +34,7 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit} noValidate>
               {/* Email */}
               <div className="mb-5">
-                <label
-                  htmlFor="email"
-                  className="block text-sm text-gray-500 mb-1.5"
-                >
+                <label htmlFor="email" className="block text-sm text-gray-500 mb-1.5">
                   Adresse électronique
                 </label>
                 <input
@@ -62,19 +44,13 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   autoComplete="email"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#dde1e7]
-                             bg-white text-gray-900 text-sm outline-none
-                             transition-colors duration-200
-                             focus:border-[#3dba9c] focus:ring-2 focus:ring-[#3dba9c]/20"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#dde1e7] bg-white text-gray-900 text-sm outline-none transition-colors duration-200 focus:border-[#3dba9c] focus:ring-2 focus:ring-[#3dba9c]/20"
                 />
               </div>
 
               {/* Password */}
               <div className="mb-2">
-                <label
-                  htmlFor="password"
-                  className="block text-sm text-gray-500 mb-1.5"
-                >
+                <label htmlFor="password" className="block text-sm text-gray-500 mb-1.5">
                   Mot de passe
                 </label>
                 <input
@@ -84,19 +60,13 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#dde1e7]
-                             bg-white text-gray-900 text-sm outline-none
-                             transition-colors duration-200
-                             focus:border-[#3dba9c] focus:ring-2 focus:ring-[#3dba9c]/20"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#dde1e7] bg-white text-gray-900 text-sm outline-none transition-colors duration-200 focus:border-[#3dba9c] focus:ring-2 focus:ring-[#3dba9c]/20"
                 />
               </div>
 
               {/* Forgot password */}
               <div className="flex justify-end mt-1 mb-6">
-                <a
-                  href="/forgot-password"
-                  className="text-[0.82rem] text-gray-500 hover:text-[#3dba9c] transition-colors duration-200"
-                >
+                <a href="/forgot-password" className="text-[0.82rem] text-gray-500 hover:text-[#3dba9c] transition-colors duration-200">
                   Mot de passe oublié?
                 </a>
               </div>
@@ -105,13 +75,19 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-lg bg-[#3dba9c] text-white font-semibold text-sm
-                           tracking-wide transition-colors duration-200
-                           hover:bg-[#32a688] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full py-3 rounded-lg bg-[#3dba9c] text-white font-semibold text-sm tracking-wide transition-colors duration-200 hover:bg-[#32a688] disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? "Connexion…" : "Se connecter"}
               </button>
             </form>
+
+            {/* Register link */}
+            <div className="flex justify-center mt-4 mb-6">
+              <span className="text-[0.82rem] text-gray-500">Vous avez déjà un compte?</span>
+              <a href="/register" className="text-[0.82rem] ms-2 text-[#3dba9c] transition-colors duration-200">
+                S'inscrire
+              </a>
+            </div>
           </div>
         </div>
 
