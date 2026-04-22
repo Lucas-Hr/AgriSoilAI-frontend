@@ -4,6 +4,13 @@ import { History, LayoutGrid, Table } from "lucide-react"
 import TableViewHistory from "@/components/TableViewHistory"
 import CardViewHistory from "@/components/CardViewHistory"
 
+
+interface Recommandation {
+    nom : string,
+    score : number,
+    plante_id : number
+} 
+
 // ✅ Type aligné sur la vraie réponse du backend (champs plats)
 export interface Mesure {
   id: number;
@@ -13,7 +20,7 @@ export interface Mesure {
   temperature: number;
   luminosite: number;
   conductivite: number;
-  recommandations: string[] | null;
+  recommandations: Recommandation[];
 }
 
 export default function HistoriquePage() {
@@ -21,9 +28,10 @@ export default function HistoriquePage() {
   const [mesures, setMesures] = useState<Mesure[]>([])
 
   const fetchLogs = async () => {
-    const res = await fetch('https://agrisoilai-backend.onrender.com/api/logs');
+    const res = await fetch('http://127.0.0.1:8000/api/logs');
     if (res.ok) {
       const data = await res.json();
+      console.log("Logs : ", data.donnees)
       setMesures(data.donnees);
     } else {
       console.error("Failed to fetch logs:", res.statusText);

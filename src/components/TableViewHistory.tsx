@@ -1,7 +1,11 @@
-import { History, Sun, MapPin, Hash } from "lucide-react"
+import { History, Sun, MapPin, Hash, Lightbulb } from "lucide-react"
 import Image from "next/image"
-import { Mesure } from "@/app/historique/page" // ✅ Import du type partagé
-
+import { Mesure } from "@/app/dashboard/historique/page" // ✅ Import du type partagé
+import { Navigation } from 'swiper/modules';
+import 'swiper/css/navigation';
+import 'swiper/css';
+// import CircularProgressBar from "./CircularProgressBar";
+import { Swiper, SwiperSlide } from 'swiper/react';
 interface TableViewHistoryProps {
   mesures: Mesure[];
 }
@@ -21,6 +25,7 @@ export default function TableViewHistory({ mesures }: TableViewHistoryProps) {
               <th className="py-4 ps-4"><div className="flex items-center gap-2"><Image src="/ph.svg" alt="pH" width={14} height={14} /><span className="hidden lg:block">pH</span></div></th>
               <th className="py-4 ps-4"><div className="flex items-center gap-2"><Image src="/conductivity.svg" alt="Conductivity" width={14} height={14} /><span className="hidden xl:block">Conductivité</span></div></th>
               <th className="py-4 ps-4"><div className="flex items-center gap-2"><MapPin width={14} height={14} /><span className="hidden lg:block">Localisation</span></div></th>
+              <th className="py-4 ps-4"><div className="flex items-center gap-2"><Lightbulb width={14} height={14} className="text-[#FFBD44]" /><span className="hidden lg:block ">Recommandations</span></div></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -38,6 +43,30 @@ export default function TableViewHistory({ mesures }: TableViewHistoryProps) {
                 <td className="ps-4 py-4 font-medium text-gray-900">{row.ph ?? 0}</td>
                 <td className="ps-4 py-4 font-medium text-gray-900">{row.conductivite ?? 0} μS/cm</td>
                 <td className="ps-4 py-4 font-medium text-gray-900">—</td>
+                <td className="ps-4 py-4 font-medium text-gray-900 max-w-[200px]">
+  {row.recommandations?.length > 0 ? (
+    <Swiper
+      spaceBetween={10}
+      slidesPerView={1}
+      loop={true}
+      modules={[Navigation]}
+      className="cursor-grab"
+    >
+      {row.recommandations.map((item, i) => {
+        const colors = ["#06AB00", "#FFBD44", "#FF6651"];
+        return (
+          <SwiperSlide key={item.plante_id ?? i}>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-gray-700">{item.score}% {item.nom}</span>
+            </div>
+          </SwiperSlide>
+        );
+      })}
+    </Swiper>
+  ) : (
+    <span className="text-gray-400 text-xs">—</span>
+  )}
+</td>
               </tr>
             ))}
           </tbody>

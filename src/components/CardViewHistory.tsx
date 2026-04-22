@@ -8,17 +8,17 @@ interface CardViewHistoryProps {
 export default function CardViewHistory({ mesures }: CardViewHistoryProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {mesures.map((entry, index) => (
+      {mesures.map((item, index) => (
         <CardHistory
-          key={entry.id ?? index}
+          key={item.id ?? index}
           // ✅ Accès direct aux champs plats
-          temperature={entry.temperature ?? 0}
-          humidity={entry.humidite ?? 0}
-          luminosity={entry.luminosite ?? 0}
-          ph={entry.ph ?? 0}
-          conductivity={entry.conductivite ?? 0}
-          date={new Date(entry.timestamp).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
-          recommandation={entry.recommandations?.[0] ?? "Aucune recommandation"}
+          temperature={item.temperature ?? 0}
+          humidity={item.humidite ?? 0}
+          luminosity={item.luminosite ?? 0}
+          ph={item.ph ?? 0}
+          conductivity={item.conductivite ?? 0}
+          date={new Date(item.timestamp).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
+          recommandations={item.recommandations ?? []}
         />
       ))}
     </div>
