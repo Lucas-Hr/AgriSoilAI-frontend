@@ -2,7 +2,6 @@
 import { useState } from "react"
 import { Cpu, Save, FlaskConical } from "lucide-react"
 import ResultCapteur from "@/components/ResultCapteur"
-import { useRouter } from "next/router"
 
 interface Recommandation {
   plante_id: number;
@@ -46,7 +45,6 @@ export default function PredictionPage() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const router = useRouter()
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -137,7 +135,6 @@ export default function PredictionPage() {
 
     if (res.ok) {
       setSaved(true);
-      router.push("/dashboard/capteurs") // redirige vers la page des capteurs après sauvegarde
     } else {
       try {
         const data = JSON.parse(raw)
