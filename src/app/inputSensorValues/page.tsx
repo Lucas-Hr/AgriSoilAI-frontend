@@ -92,35 +92,71 @@ export default function PredictionPage() {
   }
 
   const handleSave = async () => {
-    if (!result) return
-    setSaving(true)
-    try {
-      const res = await fetch('https://agrisoilai-backend.onrender.com/api/mesures/from-prediction', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          station_nom: form.station_nom,
-          ph: parseFloat(form.ph),
-          humidite: parseFloat(form.humidite),
-          temperature: parseFloat(form.temperature),
-          luminosite: parseFloat(form.luminosite),
-          conductivite: parseFloat(form.conductivite),
-          recommandations: result.top3_predictions ?? [],
-          timestamp: form.timestamp,
-        })
-      })
-      if (res.ok) {
-        setSaved(true)
-      } else {
-        const data = await res.json()
-        setError(data.detail ?? "Erreur lors de la sauvegarde")
-      }
-    } catch {
-      setError("Erreur réseau lors de la sauvegarde.")
-    } finally {
-      setSaving(false)
-    }
+  if (!result) return
+  setSaving(true)
+  setError(null)
+
+  const payload = {
+    station_nom: form.station_nom,
+    timestamp: form.timestamp,
+
+    // ✅ Nested position object
+    position: {
+      latitude: parseFloat(form.latitude),
+      longitude: parseFloat(form.longitude),
+      altitude: parseFloat(form.altitude),
+    },
+
+    // ✅ Nested capteurs object
+    capteurs: {
+      ph: parseFloat(form.ph),
+      humidite: parseFloat(form.humidite),
+      temperature: parseFloat(form.temperature),
+      luminosite: parseFloat(form.luminosite),
+      conductivite: parseFloat(form.conductivite),
+    },
+
+    // ✅ Top prediction (first result = best score)
+    prediction_nom: result.prediction ?? result.top3_predictions?.[0]?.crop,
+    prediction_score: result.confidence ?? result.top3_predictions?.[0]?.confidence,
   }
+
+  console.log("Saving payload:", JSON.stringify(payload, null, 2))
+
+  try {
+    const res = await fetch('https://agrisoilai-backend.onrender.com/api/mesures/from-prediction', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+
+    const raw = await res.text()
+    console.log("Save response:", raw)
+
+    if (res.ok) {
+      setSaved(true);
+    } else {
+      try {
+        const data = JSON.parse(raw)
+        if (Array.isArray(data.detail)) {
+          // ✅ FastAPI 422 returns array of validation errors
+          const messages = data.detail
+            .map((d: any) => `${d.loc?.slice(1).join(' → ')}: ${d.msg}`)
+            .join('\n')
+          setError(messages)
+        } else {
+          setError(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
+        }
+      } catch {
+        setError(raw || "Erreur lors de la sauvegarde")
+      }
+    }
+  } catch (err) {
+    setError("Erreur réseau lors de la sauvegarde.")
+  } finally {
+    setSaving(false)
+  }
+}
 
   // Field groups for clean layout
   const sensorFields = [
