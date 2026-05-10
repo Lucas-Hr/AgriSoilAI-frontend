@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
+import Image from "next/image";
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -10,7 +10,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-   const res = await fetch('http://127.0.0.1:8000/api/auth/login', {
+   const res = await fetch('https://agrisoilai-backend.onrender.com/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -40,9 +40,12 @@ export default function LoginPage() {
         {/* ── Right panel ── */}
         <div className="flex items-center justify-center w-full md:w-[400px] bg-[#f7f8fa] px-8 py-10 md:py-12 rounded-b-2xl md:rounded-b-none md:rounded-r-2xl">
           <div className="w-full">
-            <h1 className="text-[1.7rem] font-semibold text-gray-900 text-center mb-8">
-              Connectez-vous
-            </h1>
+            <div className="flex justify-center gap-4">
+              <Image width={100} height={100} alt="logoISPM" src='/ISPM.jpg' className="rounded-full w-[50px] h-[50px]"/>
+              <h1 className="text-[1.7rem] font-semibold text-gray-900 text-center mb-8">
+                Connectez-vous
+              </h1>
+            </div>
 
             <form onSubmit={handleSubmit} noValidate>
               {/* Email */}

@@ -8,7 +8,9 @@ import CardViewHistory from "@/components/CardViewHistory"
 interface Recommandation {
     nom : string,
     score : number,
-    plante_id : number
+    plante_id : number,
+    site_id : number,
+    suggestions : string
 } 
 
 // ✅ Type aligné sur la vraie réponse du backend (champs plats)
@@ -28,7 +30,7 @@ export default function HistoriquePage() {
   const [mesures, setMesures] = useState<Mesure[]>([])
 
   const fetchLogs = async () => {
-    const res = await fetch('http://127.0.0.1:8000/api/logs');
+    const res = await fetch('https://agrisoilai-backend.onrender.com/api/logs');
     if (res.ok) {
       const data = await res.json();
       console.log("Logs : ", data.donnees)
