@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Radar, History,LogOut } from "lucide-react";
+import Image from "next/image";
 const navItems = [
   {
     href: "/dashboard/capteurs",
@@ -31,8 +32,11 @@ export default function Sidebar() {
   return (
     <aside className="flex flex-col w-64 min-h-screen bg-gradient-to-b from-[#3dc9b0] via-[#52d48a] to-[#a8e85a] px-4 py-6 shrink-0 hidden md:block">
       {/* Brand */}
-      <div className="flex items-center gap-2 px-3 mb-10">
-        <span className="text-white font-bold text-lg tracking-tight">AgrisolAI</span>
+      <div className="flex items-center gap-2 mb-10">
+        <div className="flex justify-center gap-4">
+          <Image width={100} height={100} alt="logoISPM" src='/ISPM.jpg' className="rounded-full w-[50px] h-[50px]"/>
+          <span className="text-white font-bold text-lg tracking-tight">AgrisolAI</span>
+        </div>
       </div>
 
       {/* Nav */}

@@ -14,7 +14,9 @@ interface Capteur {
 interface Recommandation {
     nom : string,
     score : number,
-    plante_id : number
+    plante_id : number,
+    site_id : number,
+    suggestions : string
 }
 
 interface Mesure {
@@ -91,7 +93,7 @@ export default function CapteursPage() {
                     key={result.plante_id}
                     name={result.nom}
                     percentage={result.score}
-                    suggestion="suggestion"
+                    suggestion={result.suggestions}
                     colorValue={result.score > 90 ? "#06AB00" : result.score < 60 ? "#FF6651" : "#FFBD44"}
                 />
                 ))

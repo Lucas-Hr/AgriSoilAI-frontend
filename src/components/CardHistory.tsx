@@ -10,6 +10,8 @@ interface Recommandation {
   plante_id: number;
   nom: string;
   score: number;
+  site_id : number,
+  suggestions : string
 }
 
 interface CardHistoryProps {
@@ -65,6 +67,7 @@ export default function CardHistory({
                 </div>
                 <div>
                   <h2 className="text-xl font-bold">{item.nom}</h2>
+                  <p className="text-[#7A7A7A]">{item.suggestions}</p>
                 </div>
               </div>
             </SwiperSlide>

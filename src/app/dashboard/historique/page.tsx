@@ -8,7 +8,9 @@ import CardViewHistory from "@/components/CardViewHistory"
 interface Recommandation {
     nom : string,
     score : number,
-    plante_id : number
+    plante_id : number,
+    site_id : number,
+    suggestions : string
 } 
 
 // ✅ Type aligné sur la vraie réponse du backend (champs plats)
