@@ -81,6 +81,7 @@ export default function PredictionPage() {
       if (!data.success) {
         setError(data.error ?? "Erreur de prédiction")
       } else {
+        console.log("Résultat de la prédiction : ", data);
         setResult(data)
       }
     } catch (err) {
@@ -94,7 +95,7 @@ export default function PredictionPage() {
     if (!result) return
     setSaving(true)
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/mesures/from-prediction', {
+      const res = await fetch('https://agrisoilai-backend.onrender.com/api/mesures/from-prediction', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
