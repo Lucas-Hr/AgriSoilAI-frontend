@@ -5,8 +5,8 @@ import ResultCapteur from "@/components/ResultCapteur"
 
 interface Recommandation {
   plante_id: number;
-  nom: string;
-  score: number;
+  crop: string;
+  confidence: number;
   suggestions?: string;
 }
 
@@ -244,13 +244,13 @@ export default function PredictionPage() {
             </div>
 
             {result?.top3_predictions && result.top3_predictions.length > 0 ? (
-              result.top3_predictions.map((r) => (
+              result.top3_predictions.map((r,index) => (
                 <ResultCapteur
-                  key={r.plante_id}
-                  name={r.nom}
-                  percentage={r.score}
+                  key={index}
+                  name={r.crop}
+                  percentage={r.confidence*100}
                   suggestion={r.suggestions ?? ""}
-                  colorValue={r.score > 90 ? "#06AB00" : r.score < 60 ? "#FF6651" : "#FFBD44"}
+                  colorValue={r.confidence > 0.9 ? "#06AB00" : r.confidence < 0.6 ? "#FF6651" : "#FFBD44"}
                 />
               ))
             ) : (
