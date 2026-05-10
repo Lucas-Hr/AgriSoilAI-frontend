@@ -2,10 +2,6 @@
 import { useState } from "react"
 import { Cpu, Save, FlaskConical } from "lucide-react"
 import ResultCapteur from "@/components/ResultCapteur"
-<<<<<<< HEAD
-// import { useRouter } from "next/router"
-=======
->>>>>>> c3ca70a22779742d08e33f007376bf30dbf4607a
 
 interface Recommandation {
   plante_id: number;
@@ -49,10 +45,6 @@ export default function PredictionPage() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState<string | null>(null)
-<<<<<<< HEAD
-  // const router = useRouter()
-=======
->>>>>>> c3ca70a22779742d08e33f007376bf30dbf4607a
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -144,11 +136,7 @@ export default function PredictionPage() {
     console.log("Save response:", raw)
 
     if (res.ok) {
-<<<<<<< HEAD
       setSaved(true)
-=======
-      setSaved(true);
->>>>>>> c3ca70a22779742d08e33f007376bf30dbf4607a
     } else {
       try {
         const data = JSON.parse(raw)
