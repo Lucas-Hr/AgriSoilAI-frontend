@@ -91,8 +91,8 @@ export default function PredictionPage() {
     }
   }
 
-  const handleSave = async () => {
-  if (!result) return
+ const handleSave = async () => {
+  if (!result || !result.top3_predictions?.length) return
   setSaving(true)
   setError(null)
 
@@ -100,14 +100,12 @@ export default function PredictionPage() {
     station_nom: form.station_nom,
     timestamp: form.timestamp,
 
-    // ✅ Nested position object
     position: {
       latitude: parseFloat(form.latitude),
       longitude: parseFloat(form.longitude),
       altitude: parseFloat(form.altitude),
     },
 
-    // ✅ Nested capteurs object
     capteurs: {
       ph: parseFloat(form.ph),
       humidite: parseFloat(form.humidite),
@@ -116,9 +114,13 @@ export default function PredictionPage() {
       conductivite: parseFloat(form.conductivite),
     },
 
-    // ✅ Top prediction (first result = best score)
-    prediction_nom: result.prediction ?? result.top3_predictions?.[0]?.crop,
-    prediction_score: result.confidence ?? result.top3_predictions?.[0]?.confidence,
+    // ✅ Backend reads pred.get("crop") or pred.get("nom")
+    // ✅ Backend reads pred.get("confidence") or pred.get("score")
+    // ✅ score × 100 as requested
+    top3_predictions: result.top3_predictions.map((pred) => ({
+      nom: pred.crop,
+      score: (pred.confidence * 100).toPrecision(3),
+    })),
   }
 
   console.log("Saving payload:", JSON.stringify(payload, null, 2))
@@ -134,12 +136,11 @@ export default function PredictionPage() {
     console.log("Save response:", raw)
 
     if (res.ok) {
-      setSaved(true);
+      setSaved(true)
     } else {
       try {
         const data = JSON.parse(raw)
         if (Array.isArray(data.detail)) {
-          // ✅ FastAPI 422 returns array of validation errors
           const messages = data.detail
             .map((d: any) => `${d.loc?.slice(1).join(' → ')}: ${d.msg}`)
             .join('\n')
