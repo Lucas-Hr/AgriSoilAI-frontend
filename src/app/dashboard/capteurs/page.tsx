@@ -15,11 +15,22 @@ interface Recommandation {
     nom : string,
     score : number,
     plante_id : number,
-    site_id : number,
+    
     suggestions : string
 }
 
+interface Lieu {
+  nom_site : string,
+  village: string;
+  petite_ville: string;
+  grande_ville: string;
+  district: string;
+  quartier_grande_ville: string;
+}
+
+
 interface Mesure {
+  
   timestamp: string;
   capteurs: {
     ph: Capteur;
@@ -27,9 +38,20 @@ interface Mesure {
     temperature: Capteur;
     luminosite: Capteur;
     conductivite: Capteur;
+    site_id : number,
+    site : string;
   };
   recommandation: Recommandation[];
+  site : Lieu
 }
+
+function formatLieu(lieu: Lieu): string {
+  return [lieu.village, lieu.petite_ville,lieu.quartier_grande_ville,lieu.district, lieu.grande_ville]
+    .filter(Boolean)
+    .join(", ") || "—";
+}
+
+
 
 export default function CapteursPage() {
   const [lastMesure, setLastMesure] = useState<Mesure | null>(null)
@@ -45,9 +67,13 @@ export default function CapteursPage() {
     }
   }
 
+
   useEffect(() => {
     fetchMesure();
+
   }, [])
+
+
 
   // ✅ Guard: ne pas rendre les cartes tant que les données ne sont pas chargées
   if (!lastMesure) {
@@ -82,7 +108,10 @@ export default function CapteursPage() {
           <CardCapteur name="Luminosité" value={lastMesure.capteurs.luminosite.valeur} unit="lux" icon={<Sun className="text-[#FFBD44]" width={48} height={48} />} progressBar={<ProgressBar currentValue={lastMesure.capteurs.luminosite.valeur} minValue={0} maxValue={20000} color={"#FFBD44"} />} />
           <div className="bg-white rounded-xl p-6 flex items-center gap-4">
             <MapPin className="w-6 h-6 text-gray-500" />
-            <h2 className="text-xl font-bold">Site</h2>
+            <div className="">
+              <span className="font-bold">{lastMesure.site.nom_site}</span><br />
+              <span className="text-gray-400">{formatLieu(lastMesure.site)}</span>
+            </div>
           </div>
         </div>
 
@@ -100,18 +129,7 @@ export default function CapteursPage() {
             ) : (
                 <p className="text-gray-400 text-sm text-center">Aucune recommandation disponible</p>
             )}
-          {/* {lastMesure.recommandation ? (
-            // ✅ Single object, not an array — no .map() needed
-            <ResultCapteur
-            key={lastMesure.recommandation.plante_id}
-            name={lastMesure.recommandation.nom}
-            percentage={lastMesure.recommandation.score}
-            suggestion="suggestion"
-            colorValue="#FFBD44"
-            />
-        ) : (
-            <p className="text-gray-400 text-sm text-center">Aucune recommandation disponible</p>
-        )} */}
+      
         </div>
       </div>
     </div>

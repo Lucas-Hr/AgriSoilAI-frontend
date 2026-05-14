@@ -1,6 +1,6 @@
 'use client'
 import { useState } from "react"
-import { Cpu, Save, FlaskConical } from "lucide-react"
+import { Cpu, Save, FlaskConical, Keyboard } from "lucide-react"
 import ResultCapteur from "@/components/ResultCapteur"
 import Image from "next/image"
 interface Recommandation {
@@ -214,14 +214,13 @@ export default function PredictionPage() {
   return (
     <div className="p-8 h-screen flex flex-col overflow-hidden">
       <div className="flex gap-4">
-        <Image width={100} height={100} alt="logoISPM" src='/ISPM.jpg' className="rounded-full w-[50px] h-[50px] mb-4"/>
-        <div className="flex items-center gap-4 mb-6 shrink-0">
-          <Cpu className="w-6 h-6" />
+        
+          <Keyboard className="w-6 h-6" />
           <h1 className="text-xl">Prédiction de culture</h1>
-        </div>
+        
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-6 flex-1 min-h-0">
+      <div className="flex flex-col lg:flex-row gap-6 flex-1 min-h-0 mt-4">
 
         {/* ── Left panel: scrollable ── */}
         <div className="lg:w-1/2 flex flex-col gap-3 overflow-y-auto pr-1">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Radar, History,LogOut } from "lucide-react";
+import { Radar, History, Keyboard, LogOut } from "lucide-react";
 import Image from "next/image";
 const navItems = [
   {
@@ -17,6 +17,13 @@ const navItems = [
     label: "Historique",
     icon: (
       <History className="w-5 h-5" />
+    ),
+  },
+  {
+    href: "/dashboard/inputSensorValues",
+    label: "Saisie de données",
+    icon: (
+      <Keyboard className="w-5 h-5" />
     ),
   },
 ];

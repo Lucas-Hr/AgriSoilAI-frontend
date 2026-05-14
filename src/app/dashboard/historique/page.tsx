@@ -4,17 +4,16 @@ import { History, LayoutGrid, Table } from "lucide-react"
 import TableViewHistory from "@/components/TableViewHistory"
 import CardViewHistory from "@/components/CardViewHistory"
 
-
 interface Recommandation {
-    nom : string,
-    score : number,
-    plante_id : number,
-    site_id : number,
-    suggestions : string
-} 
+  nom: string;
+  score: number;
+  plante_id: number;
+  suggestions: string;
+}
 
-// ✅ Type aligné sur la vraie réponse du backend (champs plats)
 export interface Mesure {
+  site_id: number;
+  site: string;
   id: number;
   timestamp: string;
   ph: number;
@@ -25,22 +24,53 @@ export interface Mesure {
   recommandations: Recommandation[];
 }
 
+export interface Lieu {
+  village: string;
+  petite_ville: string;
+  grande_ville: string;
+  district: string;
+  quartier_grande_ville: string;
+}
+
+export interface Site {
+  id: number;
+  nom: string;
+  lieu: Lieu;
+}
+
 export default function HistoriquePage() {
   const [view, setView] = useState({ grid: true, card: false, value: 'grid' })
   const [mesures, setMesures] = useState<Mesure[]>([])
+  const [sitesMap, setSitesMap] = useState<Record<number, Site>>({}) // ✅ fetched once here
 
   const fetchLogs = async () => {
     const res = await fetch('https://agrisoilai-backend.onrender.com/api/logs');
     if (res.ok) {
       const data = await res.json();
-      console.log("Logs : ", data.donnees)
       setMesures(data.donnees);
     } else {
       console.error("Failed to fetch logs:", res.statusText);
     }
   }
 
-  useEffect(() => { fetchLogs(); }, [])
+  const fetchSites = async () => {
+    try {
+      const res = await fetch('https://agrisoilai-backend.onrender.com/api/sites');
+      const data = await res.json();
+      const map: Record<number, Site> = {};
+      for (const site of data.sites) {
+        map[site.id] = site;
+      }
+      setSitesMap(map);
+    } catch (err) {
+      console.error("Failed to fetch sites:", err);
+    }
+  }
+
+  useEffect(() => {
+    fetchLogs();
+    fetchSites(); // ✅ both fetched on mount
+  }, [])
 
   return (
     <div className="p-8 h-screen">
@@ -64,7 +94,7 @@ export default function HistoriquePage() {
       <div className="mt-4">
         {view.value === 'grid'
           ? <TableViewHistory mesures={mesures} />
-          : <CardViewHistory mesures={mesures} />}
+          : <CardViewHistory mesures={mesures} sitesMap={sitesMap} />}
       </div>
     </div>
   )

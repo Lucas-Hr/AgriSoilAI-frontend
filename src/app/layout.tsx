@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AgrisolAI",
+  title: "AgrisoilAI",
   description: "Prédiction de culture basée sur les données des capteurs",
 };
 

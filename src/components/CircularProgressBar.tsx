@@ -71,8 +71,8 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({
       {/* Texte au centre (Pas en SVG pour faciliter le style Tailwind) */}
       <div className="absolute flex flex-col items-center justify-center text-center">
         {/* Affichage du pourcentage arrondi */}
-        <span className="text-2xl font-bold text-gray-800">
-          {Math.round(percentage)}%
+        <span className="text-lg font-bold text-gray-800">
+          {percentage.toPrecision(3)}%
         </span>
         {/* Optionnel : Afficher la valeur réelle en dessous */}
         {/* <span className="text-xs text-gray-500">{currentValue} / {maxValue}</span> */}
