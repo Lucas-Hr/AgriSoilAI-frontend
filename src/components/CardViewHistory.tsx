@@ -1,17 +1,19 @@
 import CardHistory from "./CardHistory";
-import { Mesure } from "@/app/dashboard/historique/page" // ✅ Import du type partagé
+import { Mesure, Site } from "@/app/dashboard/historique/page"
 
 interface CardViewHistoryProps {
   mesures: Mesure[];
+  sitesMap: Record<number, Site>; // ✅ received from page
 }
 
-export default function CardViewHistory({ mesures }: CardViewHistoryProps) {
+export default function CardViewHistory({ mesures, sitesMap }: CardViewHistoryProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {mesures.map((item, index) => (
         <CardHistory
           key={item.id ?? index}
-          // ✅ Accès direct aux champs plats
+          site_id={item.site_id}
+          site={sitesMap[item.site_id]} // ✅ resolved Site object
           temperature={item.temperature ?? 0}
           humidity={item.humidite ?? 0}
           luminosity={item.luminosite ?? 0}
