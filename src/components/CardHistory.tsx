@@ -72,7 +72,7 @@ export default function CardHistory({
                 <CircularProgressBar
                   minValue={0} maxValue={100} currentValue={item.score}
                   size={80} strokeWidth={8}
-                  color={item.score.toPrecision(3) > 90 ? "#06AB00" : item.score < 60 ? "#FF6651" : "#FFBD44"}
+                  color={item.score > 90 ? "#06AB00" : item.score < 60 ? "#FF6651" : "#FFBD44"}
                 />
                 <div>
                   <h2 className="text-xl font-bold">{item.nom}</h2>
